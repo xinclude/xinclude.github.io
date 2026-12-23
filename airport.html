@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공항 영어 단어장</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="claude:search" content="공항에서 쓰는 영어 단어와 문장을 모은 단어장입니다. 체크인, 보안검색, 입국심사, 탑승, 기내, 짐 찾기, 문제 상황별로 단어와 한글 발음을 보고, 소리를 듣고, 플래시카드로 외울 수 있습니다. 파란 공항 안내판 같은 화면에 노란 강조색을 썼습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#111827,#eef2f8);--muted:light-dark(#5b6472,#9aa6b8);
+  --sky:light-dark(#0a5bd3,#0b3f8f);--sky-ink:#ffffff;--sign:#ffd200;
+  --line:light-dark(#e3e7ee,#243045);--row:light-dark(#f5f7fb,#141d2c);--card:light-dark(#ffffff,#16233a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.en{font-family:Barlow,"Noto Sans KR",sans-serif}
+
+.top{position:relative;background:var(--sky);color:var(--sky-ink);padding:28px 16px 36px}
+.in{max-width:1080px;margin:0 auto}
+.top h1{font:700 clamp(32px,6vw,48px)/1.05 Barlow,"Noto Sans KR",sans-serif;margin:0 0 6px;letter-spacing:-.01em;padding-right:72px}
+
+.theme-switch{position:absolute;top:14px;right:14px;width:60px;height:32px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.22)}
+.theme-switch .knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--sign);color:#111;display:grid;place-items:center;transition:transform .2s}
+.theme-switch[aria-checked=true] .knob{transform:translateX(28px)}
+.theme-switch svg{width:16px;height:16px}
+.theme-switch .moon,.theme-switch[aria-checked=true] .sun{display:none}
+.theme-switch[aria-checked=true] .moon{display:block}
+.top p{margin:0 0 22px;opacity:.85}
+.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:stretch}
+
+.flash{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:300px;box-shadow:0 16px 40px rgba(0,0,0,.18);border-top:10px solid var(--sign)}
+.flash .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.flash .word{font-size:clamp(30px,5.5vw,46px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.flash .pron{color:var(--sky);font-weight:700;font-size:18px}
+:root[data-theme=dark] .flash .pron{color:#7fb3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .flash .pron{color:#7fb3ff}}
+.flash .ko{font-size:22px;font-weight:500}
+.flash .ko.hide{color:transparent;background:var(--row);border-radius:10px;user-select:none}
+.flash .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--row);font-weight:500}
+.btn.main{background:var(--sign);border-color:var(--sign);color:#111}
+.btn[aria-pressed=true]{background:#1c7c46;border-color:#1c7c46;color:#fff}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.board{background:rgba(0,0,0,.22);border-radius:16px;padding:16px}
+.board b{display:block;font:700 40px/1 Barlow,sans-serif;color:var(--sign)}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--sign);width:0}
+.tip{font-size:15px;opacity:.9;margin:0}
+
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.row2{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.row2 input[type=search]{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--row)}
+.row2 label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--muted)}
+.row2 input[type=checkbox]{width:20px;height:20px}
+
+main{padding:8px 16px 48px}
+h2{font:700 22px/1.2 "Noto Sans KR",sans-serif;margin:28px 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 small{font-weight:400;font-size:14px;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--row);border-radius:14px;padding:12px 12px 12px 16px;border-left:5px solid transparent}
+.item.phrase{border-left-color:var(--sign)}
+.item.known{opacity:.55}
+.item .e{font-weight:700;font-size:18px;line-height:1.3}
+.item .p{color:var(--muted);font-size:14px}
+.item .k{font-size:15px}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.ic[aria-pressed=true]{background:#1c7c46;border-color:#1c7c46;color:#fff}
+.empty{color:var(--muted);padding:30px 0}
+.note{color:var(--muted);font-size:13px;margin-top:30px}
+
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="theme-switch" id="theme" type="button" role="switch" aria-checked="false" aria-label="다크 모드" title="다크 모드 켜기/끄기">
+    <span class="knob">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </span>
+  </button>
+  <script>
+  (function(){
+    var root=document.documentElement, sw=document.getElementById("theme"), mq=matchMedia("(prefers-color-scheme: dark)");
+    function isDark(){return root.dataset.theme ? root.dataset.theme==="dark" : mq.matches}
+    function sync(){sw.setAttribute("aria-checked", isDark())}
+    sw.addEventListener("click", function(){
+      var t=isDark() ? "light" : "dark";
+      root.dataset.theme=t;
+      try{localStorage.setItem("theme", t)}catch(e){}
+      sync();
+    });
+    mq.addEventListener("change", sync);
+    sync();
+  })();
+  </script>
+  <div class="in">
+    <h1>공항 영어 단어장</h1>
+    <p>체크인부터 짐 찾기까지, 공항에서 실제로 듣고 말하는 영어만 모았습니다.</p>
+    <div class="stage">
+      <section class="flash" aria-label="플래시카드" aria-live="polite">
+        <div class="meta"><span id="f-cat"></span><span id="f-pos"></span></div>
+        <div class="word en" id="f-en"></div>
+        <div class="pron" id="f-pron"></div>
+        <div class="ko" id="f-ko"></div>
+        <div class="ctl">
+          <button class="btn" id="prev" type="button">이전</button>
+          <button class="btn main" id="flip" type="button">뜻 보기</button>
+          <button class="btn" id="next" type="button">다음</button>
+          <button class="btn" id="say" type="button">소리 듣기</button>
+          <button class="btn" id="mark" type="button" aria-pressed="false">외웠어요</button>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="board">
+          <span>외운 단어</span>
+          <b id="count">0 / 0</b>
+          <div class="bar"><i id="fill"></i></div>
+        </div>
+        <p class="tip">카드를 보고 뜻을 먼저 떠올린 뒤 "뜻 보기"를 누르세요. 키보드에서는 ← → 로 넘기고, 스페이스로 뜻을 엽니다.</p>
+        <p class="tip">노란 줄이 있는 항목은 그대로 말하면 되는 문장입니다.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="in">
+    <div class="chips" id="chips" role="group" aria-label="장소 고르기"></div>
+    <div class="row2">
+      <input type="search" id="q" placeholder="단어 찾기 (영어나 한글)" aria-label="단어 찾기">
+      <label><input type="checkbox" id="hideKnown"> 외운 것 숨기기</label>
+      <label><input type="checkbox" id="hideKo"> 목록에서 뜻 가리기</label>
+    </div>
+  </div>
+</div>
+
+<main class="in" id="main"></main>
+
+<script>
+{
+const CATS = [
+  ["all","전체"],["checkin","체크인"],["security","보안검색"],["immig","입국심사·세관"],
+  ["board","탑승"],["flight","기내"],["arrive","도착·짐 찾기"],["trouble","문제가 생겼을 때"]
+];
+// [장소, 영어, 뜻, 한글 발음]
+const WORDS = [
+  ["checkin","passport","여권","패스포트"],
+  ["checkin","boarding pass","탑승권","보딩 패스"],
+  ["checkin","check-in counter","체크인 카운터","체크인 카운터"],
+  ["checkin","departure","출발","디파처"],
+  ["checkin","terminal","터미널 (공항 건물)","터미널"],
+  ["checkin","window seat","창가 자리","윈도우 씻"],
+  ["checkin","aisle seat","통로 쪽 자리","아일 씻"],
+  ["checkin","checked baggage","부치는 짐","첵트 배기지"],
+  ["checkin","carry-on","기내에 들고 타는 짐","캐리온"],
+  ["checkin","overweight","무게 초과","오버웨이트"],
+  ["checkin","I'd like to check in, please.","체크인하고 싶어요.","아이드 라익 투 체크인, 플리즈"],
+  ["checkin","Can I have a window seat?","창가 자리로 주실 수 있나요?","캔 아이 해브 어 윈도우 씻?"],
+  ["checkin","I have one bag to check.","부칠 가방이 하나 있어요.","아이 해브 원 백 투 첵"],
+
+  ["security","security check","보안 검색","시큐리티 첵"],
+  ["security","liquids","액체류 (물, 화장품 등)","리퀴즈"],
+  ["security","laptop","노트북","랩탑"],
+  ["security","tray","물건 올리는 바구니","트레이"],
+  ["security","take off","(신발·외투를) 벗다","테이크 오프"],
+  ["security","Do I need to take off my shoes?","신발을 벗어야 하나요?","두 아이 니드 투 테이크 오프 마이 슈즈?"],
+  ["security","Should I take out my laptop?","노트북을 꺼내야 하나요?","슈드 아이 테이크 아웃 마이 랩탑?"],
+
+  ["immig","immigration","입국 심사","이미그레이션"],
+  ["immig","customs","세관","커스텀즈"],
+  ["immig","purpose","목적","퍼포즈"],
+  ["immig","sightseeing","관광","싸잇씽"],
+  ["immig","business trip","출장","비즈니스 트립"],
+  ["immig","declare","(세관에) 신고하다","디클레어"],
+  ["immig","arrival card","입국 신고서","어라이벌 카드"],
+  ["immig","I'm here for sightseeing.","관광하러 왔어요.","아임 히어 포 싸잇씽"],
+  ["immig","I'll stay for five days.","5일 동안 머물 거예요.","아일 스테이 포 파이브 데이즈"],
+  ["immig","I'm staying at a hotel in the city.","시내 호텔에 묵어요.","아임 스테잉 앳 어 호텔 인 더 씨티"],
+  ["immig","I have nothing to declare.","신고할 물건이 없어요.","아이 해브 낫씽 투 디클레어"],
+
+  ["board","gate","탑승구","게이트"],
+  ["board","boarding time","탑승 시작 시간","보딩 타임"],
+  ["board","on time","정시 출발","온 타임"],
+  ["board","delayed","지연됨","딜레이드"],
+  ["board","cancelled","취소됨","캔슬드"],
+  ["board","final call","마지막 탑승 안내","파이널 콜"],
+  ["board","Where is gate 23?","23번 게이트가 어디예요?","웨어 이즈 게이트 트웬티쓰리?"],
+  ["board","Is this the line for boarding?","여기가 탑승하는 줄인가요?","이즈 디스 더 라인 포 보딩?"],
+
+  ["flight","seat belt","안전벨트","씻 벨트"],
+  ["flight","blanket","담요","블랭킷"],
+  ["flight","lavatory","(비행기) 화장실","래버토리"],
+  ["flight","occupied","사용 중","아큐파이드"],
+  ["flight","Chicken or beef?","닭고기와 소고기 중 어느 걸로 드릴까요?","치킨 오어 비프?"],
+  ["flight","Can I get some water, please?","물 좀 주시겠어요?","캔 아이 겟 썸 워터, 플리즈?"],
+  ["flight","Excuse me, can I get by?","실례합니다, 지나가도 될까요?","익스큐즈 미, 캔 아이 겟 바이?"],
+
+  ["arrive","arrival","도착","어라이벌"],
+  ["arrive","baggage claim","짐 찾는 곳","배기지 클레임"],
+  ["arrive","carousel","짐이 나오는 컨베이어","캐러셀"],
+  ["arrive","transfer","환승","트랜스퍼"],
+  ["arrive","exit","출구","엑싯"],
+  ["arrive","currency exchange","환전소","커런시 익스체인지"],
+  ["arrive","Where is the baggage claim?","짐 찾는 곳이 어디예요?","웨어 이즈 더 배기지 클레임?"],
+  ["arrive","Where can I take a taxi?","택시는 어디서 타나요?","웨어 캔 아이 테이크 어 택시?"],
+
+  ["trouble","lost and found","분실물 센터","로스트 앤 파운드"],
+  ["trouble","missing","없어진","미씽"],
+  ["trouble","damaged","파손된","대미지드"],
+  ["trouble","My bag didn't come out.","제 가방이 안 나왔어요.","마이 백 디든트 컴 아웃"],
+  ["trouble","I missed my flight.","비행기를 놓쳤어요.","아이 미스트 마이 플라이트"],
+  ["trouble","I lost my passport.","여권을 잃어버렸어요.","아이 로스트 마이 패스포트"],
+  ["trouble","Could you say that again slowly?","천천히 다시 말해 주시겠어요?","쿠쥬 세이 댓 어게인 슬로울리?"],
+  ["trouble","Can you help me?","도와주실 수 있나요?","캔 유 헬프 미?"]
+].map(([cat,en,ko,pron]) => ({cat,en,ko,pron,phrase:/[.?!]$/.test(en)}));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const catName = k => CATS.find(c => c[0] === k)[1];
+const SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem("airport-known") || "[]")); } catch (e) {}
+const saveKnown = () => { try { localStorage.setItem("airport-known", JSON.stringify([...known])); } catch (e) {} };
+
+let state = {cat:"all", q:"", i:0, open:false, hideKnown:false, hideKo:false};
+
+function pool() {
+  const q = state.q.trim().toLowerCase();
+  return WORDS.filter(w =>
+    (state.cat === "all" || w.cat === state.cat) &&
+    (!state.hideKnown || !known.has(w.en)) &&
+    (!q || (w.en + " " + w.ko + " " + w.pron).toLowerCase().includes(q)));
+}
+
+function speak(text) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function drawCard() {
+  const list = pool();
+  if (!list.length) {
+    $("f-cat").textContent = ""; $("f-pos").textContent = "";
+    $("f-en").textContent = "보여 줄 단어가 없어요"; $("f-pron").textContent = ""; $("f-ko").textContent = "다른 장소를 고르거나 검색어를 지워 보세요.";
+    $("f-ko").classList.remove("hide");
+    return;
+  }
+  state.i = (state.i % list.length + list.length) % list.length;
+  const w = list[state.i];
+  $("f-cat").textContent = catName(w.cat);
+  $("f-pos").textContent = (state.i + 1) + " / " + list.length;
+  $("f-en").textContent = w.en;
+  $("f-pron").textContent = w.pron;
+  $("f-ko").textContent = w.ko;
+  $("f-ko").classList.toggle("hide", !state.open);
+  $("flip").textContent = state.open ? "뜻 가리기" : "뜻 보기";
+  $("mark").setAttribute("aria-pressed", known.has(w.en));
+}
+
+function drawCount() {
+  $("count").textContent = known.size + " / " + WORDS.length;
+  $("fill").style.width = (known.size / WORDS.length * 100) + "%";
+}
+
+function drawList() {
+  const list = pool();
+  const groups = CATS.slice(1).map(([k, name]) => [name, list.filter(w => w.cat === k)]).filter(g => g[1].length);
+  $("main").innerHTML = groups.length ? groups.map(([name, ws]) =>
+    '<h2>' + esc(name) + ' <small>' + ws.length + '개</small></h2><div class="list">' +
+    ws.map(w => '<div class="item' + (w.phrase ? ' phrase' : '') + (known.has(w.en) ? ' known' : '') + '">' +
+      '<div><div class="e en">' + esc(w.en) + '</div><div class="p">' + esc(w.pron) + '</div>' +
+      (state.hideKo ? '' : '<div class="k">' + esc(w.ko) + '</div>') + '</div>' +
+      '<button class="ic" type="button" data-say="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' 소리 듣기">' + SPEAK + '</button>' +
+      '<button class="ic" type="button" data-known="' + esc(w.en) + '" aria-pressed="' + known.has(w.en) + '" aria-label="' + esc(w.en) + ' 외웠어요">' + CHECK + '</button>' +
+      '</div>').join('') + '</div>').join('') + '<p class="note">한글 발음은 비슷하게 적은 것입니다. 정확한 소리는 소리 듣기 버튼으로 확인하세요.</p>'
+    : '<p class="empty">찾는 단어가 없어요. 검색어를 바꿔 보세요.</p>';
+}
+
+function drawChips() {
+  $("chips").innerHTML = CATS.map(([k, name]) =>
+    '<button class="chip" type="button" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' + name + '</button>').join('');
+}
+
+function drawAll() {
+  $("q").value = state.q;
+  $("hideKnown").checked = state.hideKnown;
+  $("hideKo").checked = state.hideKo;
+  drawChips(); drawCard(); drawList(); drawCount();
+}
+
+function toggleKnown(en) {
+  known.has(en) ? known.delete(en) : known.add(en);
+  saveKnown(); drawCard(); drawList(); drawCount();
+}
+
+function go(step) { state.i += step; state.open = false; drawCard(); }
+
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+$("flip").addEventListener("click", () => { state.open = !state.open; drawCard(); });
+$("say").addEventListener("click", () => { const w = pool()[state.i]; if (w) speak(w.en); });
+$("mark").addEventListener("click", () => { const w = pool()[state.i]; if (w) toggleKnown(w.en); });
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  state.cat = b.dataset.cat; state.i = 0; state.open = false; drawChips(); drawCard(); drawList();
+});
+$("q").addEventListener("input", e => { state.q = e.target.value; state.i = 0; drawCard(); drawList(); });
+$("hideKnown").addEventListener("change", e => { state.hideKnown = e.target.checked; state.i = 0; drawCard(); drawList(); });
+$("hideKo").addEventListener("change", e => { state.hideKo = e.target.checked; drawList(); });
+$("main").addEventListener("click", e => {
+  const s = e.target.closest("[data-say]"); if (s) return speak(s.dataset.say);
+  const k = e.target.closest("[data-known]"); if (k) toggleKnown(k.dataset.known);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input")) return;
+  if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === " " && !e.target.matches("button")) { e.preventDefault(); state.open = !state.open; drawCard(); }
+});
+addEventListener("claude:export", e => e.detail.setRows("#main", WORDS.map(w => ({"장소":catName(w.cat),"영어":w.en,"뜻":w.ko,"발음":w.pron,"외움":known.has(w.en) ? "예" : ""}))));
+
+window.claude?.hot?.snapshot?.(() => state);
+const start = d => { if (d && typeof d === "object") state = Object.assign(state, d); drawAll(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
