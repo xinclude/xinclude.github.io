@@ -1,0 +1,6 @@
+# 비밀 정보 (API 키 등)
+.env
+.env.*
+
+# Claude용 메모 파일 (공개하지 않음)
+CLAUDE.md
