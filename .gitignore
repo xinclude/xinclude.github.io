@@ -4,3 +4,6 @@
 
 # Claude용 메모 파일 (공개하지 않음)
 CLAUDE.md
+
+# 에디터 워크스페이스 파일
+*.code-workspace
