@@ -128,14 +128,14 @@ https://api.bigdatacloud.net/data/reverse-geocode-client
 ## 5. 파일 구조와 배포
 
 ```
-realtime_api/
+2.realtime_api/
   initial.md     ← 이 문서
   index.html     ← HTML + CSS + JavaScript 전부 한 파일
 ```
 
 - 외부 라이브러리 없이 순수 HTML/CSS/JS(`fetch`)로 만든다.
-- 배포: 기존 저장소에 `realtime_api/index.html`을 커밋하고 push 하면
-  `https://xinclude.github.io/realtime_api/` 에서 열린다.
+- 배포: 기존 저장소에 `2.realtime_api/index.html`을 커밋하고 push 하면
+  `https://xinclude.github.io/2.realtime_api/` 에서 열린다.
 
 ### MVP 완료 체크리스트
 
